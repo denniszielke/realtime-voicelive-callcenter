@@ -199,11 +199,20 @@ var sharedAppEnv = [
   { name: 'PORT', value: '8080' }
 ]
 
+// Each app needs its own public base URL at startup (call_handler builds
+// callback/websocket URLs from it). The Container Apps FQDN is deterministic
+// (`<appName>.<defaultDomain>`), so we can compute it here and inject it as an
+// env var without creating a circular dependency on the app's own output.
+var realtimeAppName = '${abbrs.appContainerApps}realtime-${resourceToken}'
+var voiceliveAppName = '${abbrs.appContainerApps}voicelive-${resourceToken}'
+var realtimeAppUri = 'https://${realtimeAppName}.${containerAppsEnvironment.outputs.defaultDomain}'
+var voiceliveAppUri = 'https://${voiceliveAppName}.${containerAppsEnvironment.outputs.defaultDomain}'
+
 module realtimeApp './core/host/app.bicep' = {
   name: 'realtime-app'
   scope: resourceGroup
   params: {
-    name: '${abbrs.appContainerApps}realtime-${resourceToken}'
+    name: realtimeAppName
     location: location
     tags: union(tags, { 'azd-service-name': 'realtime-app' })
     containerAppsEnvironmentName: containerAppsEnvironment.outputs.name
@@ -214,7 +223,9 @@ module realtimeApp './core/host/app.bicep' = {
     readinessProbePath: '/healthz'
     minReplicas: 1 // stay warm: ACS calls the webhook/websocket synchronously when a call comes in
     maxReplicas: 3
-    envJson: string(sharedAppEnv)
+    envJson: string(union(sharedAppEnv, [
+      { name: 'REALTIME_APP_URI', value: realtimeAppUri }
+    ]))
   }
 }
 
@@ -222,7 +233,7 @@ module voiceliveApp './core/host/app.bicep' = {
   name: 'voicelive-app'
   scope: resourceGroup
   params: {
-    name: '${abbrs.appContainerApps}voicelive-${resourceToken}'
+    name: voiceliveAppName
     location: location
     tags: union(tags, { 'azd-service-name': 'voicelive-app' })
     containerAppsEnvironmentName: containerAppsEnvironment.outputs.name
@@ -234,6 +245,7 @@ module voiceliveApp './core/host/app.bicep' = {
     minReplicas: 1
     maxReplicas: 3
     envJson: string(union(sharedAppEnv, [
+      { name: 'VOICELIVE_APP_URI', value: voiceliveAppUri }
       { name: 'VOICELIVE_ENDPOINT', value: aiProject.outputs.aiServicesEndpoint }
       { name: 'VOICELIVE_AGENT_NAME', value: 'bike-support' }
       { name: 'VOICELIVE_PROJECT_NAME', value: aiProject.outputs.aiServicesProjectName }

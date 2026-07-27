@@ -39,31 +39,31 @@ hooks:
           .venv\Scripts\Activate.ps1
           pip install --quiet --upgrade pip
           pip install --quiet -r requirements.txt
-    - name: build-and-push-images
-      posix:
-        shell: sh
-        run: .venv/bin/python -m scripts.build_and_push
-      windows:
-        shell: pwsh
-        run: .venv\Scripts\python -m scripts.build_and_push
-    - name: deploy-container-apps
-      posix:
-        shell: sh
-        run: .venv/bin/python -m scripts.deploy_container_apps
-      windows:
-        shell: pwsh
-        run: .venv\Scripts\python -m scripts.deploy_container_apps
-    - name: register-call-events
-      posix:
-        shell: sh
-        run: .venv/bin/python -m scripts.register_call_events
-      windows:
-        shell: pwsh
-        run: .venv\Scripts\python -m scripts.register_call_events
-    - name: deploy-hosted-agent
-      posix:
-        shell: sh
-        run: .venv/bin/python -m scripts.deploy_hosted_agent
-      windows:
-        shell: pwsh
-        run: .venv\Scripts\python -m scripts.deploy_hosted_agent
+    # - name: build-and-push-images
+    #   posix:
+    #     shell: sh
+    #     run: .venv/bin/python -m scripts.build_and_push
+    #   windows:
+    #     shell: pwsh
+    #     run: .venv\Scripts\python -m scripts.build_and_push
+    # - name: deploy-container-apps
+    #   posix:
+    #     shell: sh
+    #     run: .venv/bin/python -m scripts.deploy_container_apps
+    #   windows:
+    #     shell: pwsh
+    #     run: .venv\Scripts\python -m scripts.deploy_container_apps
+    # - name: register-call-events
+    #   posix:
+    #     shell: sh
+    #     run: .venv/bin/python -m scripts.register_call_events
+    #   windows:
+    #     shell: pwsh
+    #     run: .venv\Scripts\python -m scripts.register_call_events
+    # - name: deploy-hosted-agent
+    #   posix:
+    #     shell: sh
+    #     run: .venv/bin/python -m scripts.deploy_hosted_agent
+    #   windows:
+    #     shell: pwsh
+    #     run: .venv\Scripts\python -m scripts.deploy_hosted_agent
