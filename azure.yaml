@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+
+name: cyclepro-support
+metadata:
+  template: cyclepro-support@1.0.0
+
+infra:
+  provider: bicep
+  path: ./infra
+
+# No `services:` block: this repo intentionally does not use azd's native
+# container/agent hosting. `infra/main.bicep` provisions both Container Apps
+# (with a placeholder image) plus the AI Foundry project up front, and the
+# `postprovision` hooks below finish the job with the same Python scripts
+# documented in `.github/skills/ops/SKILL.md` (build → push → deploy →
+# register). This keeps exactly one way to deploy, usable identically from
+# `azd up` or by running the scripts directly.
+hooks:
+  postprovision:
+    - name: save-env
+      posix:
+        shell: sh
+        run: python3 -m scripts.save_env
+      windows:
+        shell: pwsh
+        run: python -m scripts.save_env
+    - name: install-script-deps
+      posix:
+        shell: sh
+        run: |
+          python3 -m venv .venv
+          . .venv/bin/activate
+          pip install --quiet --upgrade pip
+          pip install --quiet -r requirements.txt
+      windows:
+        shell: pwsh
+        run: |
+          python -m venv .venv
+          .venv\Scripts\Activate.ps1
+          pip install --quiet --upgrade pip
+          pip install --quiet -r requirements.txt
+    - name: build-and-push-images
+      posix:
+        shell: sh
+        run: .venv/bin/python -m scripts.build_and_push
+      windows:
+        shell: pwsh
+        run: .venv\Scripts\python -m scripts.build_and_push
+    - name: deploy-container-apps
+      posix:
+        shell: sh
+        run: .venv/bin/python -m scripts.deploy_container_apps
+      windows:
+        shell: pwsh
+        run: .venv\Scripts\python -m scripts.deploy_container_apps
+    - name: register-call-events
+      posix:
+        shell: sh
+        run: .venv/bin/python -m scripts.register_call_events
+      windows:
+        shell: pwsh
+        run: .venv\Scripts\python -m scripts.register_call_events
+    - name: deploy-hosted-agent
+      posix:
+        shell: sh
+        run: .venv/bin/python -m scripts.deploy_hosted_agent
+      windows:
+        shell: pwsh
+        run: .venv\Scripts\python -m scripts.deploy_hosted_agent

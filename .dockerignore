@@ -1,0 +1,19 @@
+# Applies to every `src/<name>/` container build context.
+.git/
+.github/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.env
+.env.*
+.azure/
+node_modules/
+tests/
+data/
+visuals/
+*.md
+!README.md
+.DS_Store

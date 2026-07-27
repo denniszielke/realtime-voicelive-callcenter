@@ -1,0 +1,50 @@
+[
+  {
+    "bike_id": "BIKE-1001",
+    "owner_name": "Alice Nguyen",
+    "model": "Trek Marlin 7",
+    "bike_type": "Mountain",
+    "color": "Matte Black",
+    "purchase_date": "2023-04-12"
+  },
+  {
+    "bike_id": "BIKE-1002",
+    "owner_name": "Ben Carter",
+    "model": "Specialized Sirrus X 3.0",
+    "bike_type": "Hybrid",
+    "color": "Storm Grey",
+    "purchase_date": "2022-09-03"
+  },
+  {
+    "bike_id": "BIKE-1003",
+    "owner_name": "Priya Sharma",
+    "model": "Cannondale Synapse",
+    "bike_type": "Road",
+    "color": "Cyan",
+    "purchase_date": "2024-01-20"
+  },
+  {
+    "bike_id": "BIKE-1004",
+    "owner_name": "Diego Fernandez",
+    "model": "Rad Power RadCity 5",
+    "bike_type": "E-bike",
+    "color": "Sand",
+    "purchase_date": "2023-11-08"
+  },
+  {
+    "bike_id": "BIKE-1005",
+    "owner_name": "Emma Wilson",
+    "model": "Giant Talon 2",
+    "bike_type": "Mountain",
+    "color": "Red",
+    "purchase_date": "2021-06-30"
+  },
+  {
+    "bike_id": "BIKE-1006",
+    "owner_name": "Omar Haddad",
+    "model": "Brompton C Line",
+    "bike_type": "Folding",
+    "color": "British Racing Green",
+    "purchase_date": "2024-05-15"
+  }
+]

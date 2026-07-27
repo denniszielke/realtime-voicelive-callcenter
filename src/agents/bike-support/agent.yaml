@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/microsoft/AgentSchema/refs/heads/main/schemas/v1.0/ContainerAgent.yaml
+#
+# Descriptive manifest for the `bike-support` hosted agent. `scripts/deploy_hosted_agent.py`
+# reads the metadata below plus the built container image tag and registers the agent
+# with the Azure AI Foundry project via `azure-ai-projects` (HostedAgentDefinition) --
+# actual environment variables are supplied at registration time by that script (from
+# the repo-root `.env`), not read from this file directly.
+
+kind: hosted
+name: bike-support
+description: |
+    CyclePro Support's bike repair hotline agent. Answers two things for a
+    registered bike: the status of an existing repair job, and logging a new
+    repair request. Built with the Microsoft Agent Framework
+    (agent_framework.foundry) and served over the Invocations protocol so
+    src/voicelive-app can bind to it directly through Azure VoiceLive.
+metadata:
+    tags:
+        - AI Agent Hosting
+        - Azure AI AgentServer
+        - Invocations Protocol
+        - VoiceLive Compatible
+    voiceLiveCompatible: "true"
+protocols:
+    - protocol: invocations
+      version: 1.0.0
+resources:
+    cpu: "0.5"
+    memory: 1Gi
+environment_variables: []

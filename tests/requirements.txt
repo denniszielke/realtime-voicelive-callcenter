@@ -1,0 +1,7 @@
+# Test-only dependencies -- the subset of src/shared's runtime deps needed to
+# import it, plus pytest itself. Not used by any deployed container.
+pytest==9.1.1
+azure-communication-callautomation==1.6.0
+azure-eventgrid==4.22.0
+azure-identity==1.25.3
+python-dotenv==1.2.2

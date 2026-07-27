@@ -1,0 +1,47 @@
+[
+  {
+    "job_id": "JOB-3001",
+    "bike_id": "BIKE-1001",
+    "issue_description": "Rear derailleur skipping gears under load",
+    "status": "in_progress",
+    "created_on": "2025-05-31",
+    "estimated_completion": "2025-06-03",
+    "technician_notes": "Replaced derailleur hanger, tuning cable tension."
+  },
+  {
+    "job_id": "JOB-3002",
+    "bike_id": "BIKE-1002",
+    "issue_description": "Front brake pads worn down to the wear indicator",
+    "status": "waiting_for_parts",
+    "created_on": "2025-05-28",
+    "estimated_completion": "2025-06-06",
+    "technician_notes": "Correct pad compound is on backorder from supplier."
+  },
+  {
+    "job_id": "JOB-3003",
+    "bike_id": "BIKE-1004",
+    "issue_description": "E-bike battery not holding charge past 10km",
+    "status": "received",
+    "created_on": "2025-06-01",
+    "estimated_completion": null,
+    "technician_notes": ""
+  },
+  {
+    "job_id": "JOB-3004",
+    "bike_id": "BIKE-1005",
+    "issue_description": "Annual service: chain, cassette, cable housing replacement",
+    "status": "ready_for_pickup",
+    "created_on": "2025-05-27",
+    "estimated_completion": "2025-06-01",
+    "technician_notes": "All work complete, bike cleaned and ready at front desk."
+  },
+  {
+    "job_id": "JOB-3005",
+    "bike_id": "BIKE-1003",
+    "issue_description": "Flat tire, sidewall puncture",
+    "status": "completed",
+    "created_on": "2025-05-23",
+    "estimated_completion": "2025-05-24",
+    "technician_notes": "Tube and tire replaced, picked up by owner."
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "environmentName": {
+      "value": "${AZURE_ENV_NAME}"
+    },
+    "location": {
+      "value": "${AZURE_LOCATION}"
+    },
+    "aiResourceLocation": {
+      "value": "${AZURE_AI_RESOURCE_LOCATION=}"
+    },
+    "principalId": {
+      "value": "${AZURE_PRINCIPAL_ID=}"
+    },
+    "principalType": {
+      "value": "${AZURE_PRINCIPAL_TYPE=User}"
+    },
+    "acsDataLocation": {
+      "value": "${ACS_DATA_LOCATION=Europe}"
+    },
+    "realtimeAppImageName": {
+      "value": "${REALTIME_APP_IMAGE_NAME=}"
+    },
+    "voiceliveAppImageName": {
+      "value": "${VOICELIVE_APP_IMAGE_NAME=}"
+    },
+    "acsEnableRecording": {
+      "value": "${ACS_ENABLE_RECORDING=false}"
+    },
+    "acsEnableTranscription": {
+      "value": "${ACS_ENABLE_TRANSCRIPTION=false}"
+    }
+  }
+}
